@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Analysis Result</h1>
+            <p>Phishing Detection System</p>
+        </header>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Analyze URL</a>
+            <a href="{{ url_for('bulk_analyze') }}">Bulk Analysis</a>
+            <a href="{{ url_for('history') }}">Scan History</a>
+        </nav>
+
+        <main>
+            <section class="result-section">
+                <div class="result-card {{ 'danger' if result.prediction == 'Phishing' else 'safe' }}">
+                    <h2>Analysis Result for: {{ result.url }}</h2>
+
+                    <div class="result-summary">
+                        <div class="prediction">
+                            <h3>Prediction: <span class="prediction-text">{{ result.prediction }}</span></h3>
+                            <p class="confidence">Confidence: {{ result.confidence }}%</p>
+                        </div>
+
+                        <div class="risk-info">
+                            <h3>Risk Assessment</h3>
+                            <div class="risk-score">
+                                <span class="score">{{ result.risk_score }}/100</span>
+                                <span class="level {{ result.risk_level.lower() }}">{{ result.risk_level }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="details">
+                        <h3>Analysis Details</h3>
+                        <div class="feature-list">
+                            <div class="feature-item">
+                                <span class="feature-name">URL Length:</span>
+                                <span class="feature-value">{{ result.features.url_length }}</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-name">Number of Dots:</span>
+                                <span class="feature-value">{{ result.features.num_dots }}</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-name">Has HTTPS:</span>
+                                <span class="feature-value">{{ 'Yes' if result.features.has_https else 'No' }}</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-name">Domain Length:</span>
+                                <span class="feature-value">{{ result.features.domain_length }}</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-name">Suspicious Keywords:</span>
+                                <span class="feature-value">{{ result.features.suspicious_keywords }}</span>
+                            </div>
+                            <div class="feature-item">
+                                <span class="feature-name">IP Address in Domain:</span>
+                                <span class="feature-value">{{ 'Yes' if result.features.has_ip else 'No' }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3>Recommendations</h3>
+                        <ul>
+                            {% if result.prediction == 'Phishing' %}
+                                <li><strong>Do not visit this URL</strong> - It has been identified as potentially malicious</li>
+                                <li>Report the URL to your security team or relevant authorities</li>
+                                <li>Verify the source through official channels</li>
+                            {% else %}
+                                <li>The URL appears safe, but always exercise caution</li>
+                                <li>Check for HTTPS encryption before entering sensitive information</li>
+                                <li>Be aware of social engineering attempts</li>
+                            {% endif %}
+                            <li>Use antivirus software with real-time protection</li>
+                            <li>Keep your browser and system updated</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Another URL</a>
+                    <a href="{{ url_for('history') }}" class="btn btn-secondary">View History</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI-Powered Phishing Detection System. Built with Flask and Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

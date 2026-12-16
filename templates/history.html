@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History - Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Scan History</h1>
+            <p>View previous URL analysis results</p>
+        </header>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Analyze URL</a>
+            <a href="{{ url_for('bulk_analyze') }}">Bulk Analysis</a>
+            <a href="{{ url_for('history') }}" class="active">Scan History</a>
+        </nav>
+
+        <main>
+            <section class="history-section">
+                {% if scans %}
+                    <div class="history-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>URL</th>
+                                    <th>Prediction</th>
+                                    <th>Risk Score</th>
+                                    <th>Risk Level</th>
+                                    <th>Timestamp</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for scan in scans %}
+                                    <tr class="{{ 'danger' if scan.prediction == 'Phishing' else 'safe' }}">
+                                        <td>{{ scan.id }}</td>
+                                        <td class="url-cell">{{ scan.url[:50] }}{% if scan.url|length > 50 %}...{% endif %}</td>
+                                        <td>{{ scan.prediction }}</td>
+                                        <td>{{ scan.risk_score }}/100</td>
+                                        <td><span class="level {{ scan.risk_level.lower() }}">{{ scan.risk_level }}</span></td>
+                                        <td>{{ scan.timestamp }}</td>
+                                        <td><a href="{{ url_for('scan_detail', scan_id=scan.id) }}" class="btn btn-small">Details</a></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="no-data">
+                        <h3>No scan history found</h3>
+                        <p>Start by analyzing some URLs to see your scan history here.</p>
+                        <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze URL</a>
+                    </div>
+                {% endif %}
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI-Powered Phishing Detection System. Built with Flask and Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

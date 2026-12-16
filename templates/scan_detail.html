@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan Details - Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Scan Details</h1>
+            <p>Detailed analysis report</p>
+        </header>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Analyze URL</a>
+            <a href="{{ url_for('bulk_analyze') }}">Bulk Analysis</a>
+            <a href="{{ url_for('history') }}">Scan History</a>
+        </nav>
+
+        <main>
+            <section class="scan-detail-section">
+                <div class="result-card {{ 'danger' if scan.prediction == 'Phishing' else 'safe' }}">
+                    <h2>Scan Report #{{ scan.id }}</h2>
+
+                    <div class="scan-info">
+                        <div class="info-item">
+                            <strong>URL:</strong> {{ scan.url }}
+                        </div>
+                        <div class="info-item">
+                            <strong>Prediction:</strong> <span class="prediction-text">{{ scan.prediction }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Risk Score:</strong> {{ scan.risk_score }}/100
+                        </div>
+                        <div class="info-item">
+                            <strong>Risk Level:</strong> <span class="level {{ scan.risk_level.lower() }}">{{ scan.risk_level }}</span>
+                        </div>
+                        <div class="info-item">
+                            <strong>Timestamp:</strong> {{ scan.timestamp }}
+                        </div>
+                    </div>
+
+                    <div class="features-detail">
+                        <h3>Extracted Features</h3>
+                        <div class="feature-grid">
+                            {% for key, value in scan.features.items() %}
+                                <div class="feature-item">
+                                    <span class="feature-name">{{ key|replace('_', ' ')|title }}:</span>
+                                    <span class="feature-value">{{ value }}</span>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="recommendations">
+                        <h3>Security Recommendations</h3>
+                        <ul>
+                            {% if scan.prediction == 'Phishing' %}
+                                <li><strong>High Risk:</strong> This URL has been flagged as potentially malicious</li>
+                                <li>Avoid clicking on links from this domain</li>
+                                <li>Do not enter personal information on this site</li>
+                                <li>Report suspicious URLs to cybersecurity authorities</li>
+                            {% else %}
+                                <li><strong>Low Risk:</strong> This URL appears legitimate</li>
+                                <li>Still verify the site's SSL certificate</li>
+                                <li>Be cautious with personal information</li>
+                            {% endif %}
+                            <li>Use multi-factor authentication</li>
+                            <li>Keep software and browsers updated</li>
+                            <li>Educate yourself about phishing techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <a href="{{ url_for('history') }}" class="btn btn-secondary">Back to History</a>
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze New URL</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI-Powered Phishing Detection System. Built with Flask and Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulk Analysis - Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Bulk URL Analysis</h1>
+            <p>Analyze multiple URLs at once</p>
+        </header>
+
+        <nav>
+            <a href="{{ url_for('index') }}">Analyze URL</a>
+            <a href="{{ url_for('bulk_analyze') }}" class="active">Bulk Analysis</a>
+            <a href="{{ url_for('history') }}">Scan History</a>
+        </nav>
+
+        <main>
+            <section class="bulk-form">
+                <div class="coming-soon">
+                    <h2>Feature Coming Soon</h2>
+                    <p>The bulk analysis feature is currently under development. This will allow you to upload CSV files or text files containing multiple URLs for batch processing.</p>
+
+                    <div class="features-preview">
+                        <h3>Planned Features:</h3>
+                        <ul>
+                            <li>CSV file upload</li>
+                            <li>Batch processing of up to 1000 URLs</li>
+                            <li>Progress tracking</li>
+                            <li>Bulk report generation</li>
+                            <li>Export results to CSV/PDF</li>
+                        </ul>
+                    </div>
+
+                    <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Single URL</a>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI-Powered Phishing Detection System. Built with Flask and Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

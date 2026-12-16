@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Phishing Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>AI-Powered Phishing Detection System</h1>
+            <p>Analyze URLs for phishing threats using advanced machine learning</p>
+        </header>
+
+        <nav>
+            <a href="{{ url_for('index') }}" class="active">Analyze URL</a>
+            <a href="{{ url_for('bulk_analyze') }}">Bulk Analysis</a>
+            <a href="{{ url_for('history') }}">Scan History</a>
+        </nav>
+
+        <main>
+            <section class="analysis-form">
+                <h2>URL Analysis</h2>
+                <form action="{{ url_for('analyze') }}" method="post">
+                    <div class="form-group">
+                        <label for="url">Enter URL to analyze:</label>
+                        <input type="url" id="url" name="url" required
+                               placeholder="https://example.com"
+                               pattern="https?://.*">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Analyze URL</button>
+                </form>
+
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+            </section>
+
+            <section class="features">
+                <h2>System Features</h2>
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h3>Real-Time Analysis</h3>
+                        <p>Instant detection of phishing URLs with detailed risk assessment</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Multi-Layered Security</h3>
+                        <p>Combines URL analysis, domain reputation, and machine learning</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>Explainable Results</h3>
+                        <p>Provides detailed insights and risk factors for each analysis</p>
+                    </div>
+                    <div class="feature-card">
+                        <h3>User-Friendly Interface</h3>
+                        <p>Simple and intuitive design for all users</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2024 AI-Powered Phishing Detection System. Built with Flask and Machine Learning.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
